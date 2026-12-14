@@ -13,36 +13,6 @@ import {
   isMastered,
 } from '../lib/progress.js';
 
-const SUBJECT_ICONS = {
-  physics: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-4 w-4" aria-hidden="true">
-      <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
-      <ellipse cx="12" cy="12" rx="8.5" ry="3.4" />
-      <ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(60 12 12)" />
-      <ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(120 12 12)" />
-    </svg>`,
-  chemistry: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-4 w-4" aria-hidden="true">
-      <path d="M9 3h6M10 3v6.2L4.9 18a1.5 1.5 0 0 0 1.3 2.3h11.6a1.5 1.5 0 0 0 1.3-2.3L14 9.2V3" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M7.2 15h9.6M10.5 12.6h1.5" stroke-linecap="round" />
-    </svg>`,
-  mathematics: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4" aria-hidden="true">
-      <path d="M18 5H7l5.2 7L7 19h11" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>`,
-};
-
-const CHECK_ICON = `
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" class="h-2.5 w-2.5" aria-hidden="true">
-    <path d="m5 12 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
-  </svg>`;
-
-const SEARCH_ICON = `
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-4 w-4" aria-hidden="true">
-    <circle cx="11" cy="11" r="6.5" />
-    <path d="m16 16 4 4" stroke-linecap="round" />
-  </svg>`;
-
 const ESCAPE_MAP = {
   '&': '&amp;',
   '<': '&lt;',
@@ -72,7 +42,7 @@ function checksMarkup(chapter, flags) {
           aria-label="${name} — ${escapeHtml(label)} complete"
           ${flags[key] ? 'checked' : ''}
         />
-        <span class="check-pill-box" aria-hidden="true">${CHECK_ICON}</span>
+        <span class="check-pill-box" aria-hidden="true"></span>
         <span class="check-pill-label">${escapeHtml(label)}</span>
       </label>`,
   ).join('');
@@ -118,72 +88,58 @@ export function createChapters({ root, onToggle, onPyqChange, onPick }) {
   if (!root) throw new Error('Chapters root is missing.');
 
   root.innerHTML = `
-    <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+    <div class="section-head">
       <div>
-        <p class="section-kicker"><span class="kicker-dot kicker-dot--emerald"></span>Syllabus</p>
-        <h2 class="section-title mt-1">32 chapters. Zero excuses.</h2>
+        <h2 class="section-title">Chapters</h2>
+        <p class="section-meta">
+          <span data-global-done>0</span> / ${TOTAL_CHECKPOINTS} checkpoints
+          · <span data-global-pyqs>0</span> PYQs
+        </p>
       </div>
-      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-600">
-        <span data-global-done>0</span> / ${TOTAL_CHECKPOINTS} checkpoints
-        <span class="mx-1.5 text-zinc-800">·</span>
-        <span data-global-pyqs>0</span> PYQs
-      </p>
+      <p class="section-meta">${TOTAL_CHAPTERS} chapters</p>
     </div>
 
-    <div class="glass-card p-3 sm:p-4">
-      <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-        <div class="relative w-full xl:max-w-xs">
-          <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500">
-            ${SEARCH_ICON}
-          </span>
-          <input
-            data-search
-            type="search"
-            class="search-input"
-            placeholder="Search chapters…"
-            aria-label="Search chapters"
-            aria-keyshortcuts="/"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
-        </div>
+    <div class="toolbar">
+      <input
+        data-search
+        type="search"
+        class="search-input"
+        placeholder="Search chapters"
+        aria-label="Search chapters"
+        aria-keyshortcuts="/"
+        autocomplete="off"
+        spellcheck="false"
+      />
 
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="filter-group" role="group" aria-label="Filter chapters">
-            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
-              All <span class="filter-count" data-filter-count="all">32</span>
-            </button>
-            <button type="button" class="filter-pill" data-filter="pending" aria-pressed="false">
-              Pending <span class="filter-count" data-filter-count="pending">32</span>
-            </button>
-            <button type="button" class="filter-pill" data-filter="mastered" aria-pressed="false">
-              Mastered <span class="filter-count" data-filter-count="mastered">0</span>
-            </button>
-          </div>
-
-          <button
-            type="button"
-            data-roulette
-            class="roulette-btn"
-            title="Picks a random unstarted chapter. Hold Shift or use the Mastered filter to prioritise revision."
-          >
-            <span aria-hidden="true">🎲</span> Pick Next
-          </button>
-
-          <label class="toggle">
-            <input type="checkbox" data-collapse class="sr-only" />
-            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
-            <span class="text-xs text-zinc-400">
-              Collapse completed
-              <span class="font-mono text-zinc-600" data-complete-count>(0)</span>
-            </span>
-          </label>
-        </div>
+      <div class="filter-group" role="group" aria-label="Filter chapters">
+        <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
+          All <span class="filter-count" data-filter-count="all">32</span>
+        </button>
+        <button type="button" class="filter-pill" data-filter="pending" aria-pressed="false">
+          Pending <span class="filter-count" data-filter-count="pending">32</span>
+        </button>
+        <button type="button" class="filter-pill" data-filter="mastered" aria-pressed="false">
+          Mastered <span class="filter-count" data-filter-count="mastered">0</span>
+        </button>
       </div>
+
+      <button
+        type="button"
+        data-roulette
+        class="roulette-btn"
+        title="Pick a random unstarted chapter. Hold Shift or use the Mastered filter to prioritise revision."
+      >
+        Pick chapter
+      </button>
+
+      <label class="toggle">
+        <input type="checkbox" data-collapse class="sr-only" />
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <span>Collapse completed (<span data-complete-count>0</span>)</span>
+      </label>
     </div>
 
-    <div data-groups class="mt-4 space-y-4"></div>
+    <div data-groups class="chapter-groups"></div>
   `;
 
   const searchInput = root.querySelector('[data-search]');
@@ -204,7 +160,6 @@ export function createChapters({ root, onToggle, onPyqChange, onPick }) {
   let activeFilter = 'all';
   let collapseCompleted = false;
   let state = null;
-  let firstRender = true;
   let pickTimer = null;
 
   function setFilter(filter) {
@@ -372,20 +327,15 @@ export function createChapters({ root, onToggle, onPyqChange, onPick }) {
 
     return `
       <div
-        class="chapter-row ${mastered ? 'is-mastered' : ''} ${firstRender ? 'row-enter' : ''}"
+        class="chapter-row ${mastered ? 'is-mastered' : ''}"
         data-chapter-row="${chapter.id}"
-        style="--row-delay: ${Math.min(index * 18, 240)}ms"
       >
         <div class="chapter-main">
           <span class="chapter-num">${String(index + 1).padStart(2, '0')}</span>
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <div class="chapter-info">
+            <div class="chapter-title-row">
               <h4 class="chapter-title">${escapeHtml(chapter.name)}</h4>
-              ${
-                mastered
-                  ? `<span class="badge-mastered">${CHECK_ICON}Mastered</span>`
-                  : ''
-              }
+              ${mastered ? '<span class="badge-mastered">mastered</span>' : ''}
             </div>
             <p class="chapter-sub">${meta}</p>
           </div>
@@ -393,7 +343,7 @@ export function createChapters({ root, onToggle, onPyqChange, onPick }) {
 
         <div class="chapter-controls">
           ${pyqCounterMarkup(chapter, flags)}
-          <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
+          <div class="check-group">
             ${checksMarkup(chapter, flags)}
           </div>
         </div>
@@ -407,7 +357,7 @@ export function createChapters({ root, onToggle, onPyqChange, onPick }) {
 
     if (!query && activeFilter === 'mastered' && !collapseCompleted) {
       title = 'No mastered chapters yet.';
-      detail = 'Check both One-Shot and PYQs to earn the Mastered badge.';
+      detail = 'Check both One-Shot and PYQs to mark a chapter as mastered.';
     } else if (!query && activeFilter === 'pending' && collapseCompleted) {
       title = 'Nothing pending. That is the goal.';
       detail = 'Every chapter has all three checkpoints complete.';
@@ -417,15 +367,10 @@ export function createChapters({ root, onToggle, onPyqChange, onPick }) {
     }
 
     return `
-      <div class="glass-card px-6 py-12 text-center">
-        <div class="empty-orb mx-auto" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-5 w-5">
-            <path d="M5 7h14M5 12h9M5 17h6" stroke-linecap="round" />
-          </svg>
-        </div>
-        <p class="mt-3 text-sm font-medium text-zinc-300">${title}</p>
-        <p class="mt-1 text-xs text-zinc-600">${detail}</p>
-        <button type="button" data-clear-filters class="btn-ghost mt-4 text-xs">Clear filters</button>
+      <div class="empty-state">
+        <p class="empty-title">${title}</p>
+        <p class="empty-detail">${detail}</p>
+        <button type="button" data-clear-filters class="button button-ghost">Clear filters</button>
       </div>
     `;
   }
@@ -492,28 +437,19 @@ export function createChapters({ root, onToggle, onPyqChange, onPick }) {
       if (rows.length === 0) continue;
 
       html += `
-        <article
-          class="glass-card subject-card ${firstRender ? 'animate-fade-up' : ''}"
-          style="--accent: ${subject.accent}; --accent-soft: ${subject.accentSoft}"
-        >
-          <header class="subject-header">
-            <div class="subject-icon" aria-hidden="true">${SUBJECT_ICONS[subject.icon] ?? ''}</div>
-            <div class="min-w-0">
-              <h3 class="truncate text-[15px] font-semibold tracking-tight text-zinc-100">${subject.name}</h3>
-              <p class="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-600">
+        <article class="subject">
+          <header class="subject-head">
+            <div class="subject-info">
+              <h3 class="subject-title">${subject.name}</h3>
+              <p class="subject-meta">
                 ${subject.chapters.length} chapters · ${subjectStat?.mastered ?? 0} mastered
               </p>
             </div>
-            <div class="ml-auto flex shrink-0 items-center gap-3">
-              <div class="progress-track hidden h-1.5 w-24 sm:block">
-                <div
-                  class="progress-fill bg-gradient-to-r ${subject.gradient}"
-                  style="width: ${subjectStat?.pct ?? 0}%"
-                ></div>
+            <div class="subject-head-right">
+              <div class="progress-track subject-progress">
+                <div class="progress-fill" style="width: ${subjectStat?.pct ?? 0}%"></div>
               </div>
-              <span class="font-mono text-sm font-medium" style="color: ${subject.accent}">
-                ${subjectStat?.pct ?? 0}%
-              </span>
+              <span class="subject-pct">${subjectStat?.pct ?? 0}%</span>
             </div>
           </header>
 
@@ -523,7 +459,6 @@ export function createChapters({ root, onToggle, onPyqChange, onPick }) {
     }
 
     groups.innerHTML = html || emptyState();
-    firstRender = false;
     restoreFocus(focusTarget);
   }
 
@@ -536,7 +471,7 @@ export function createChapters({ root, onToggle, onPyqChange, onPick }) {
     countEls.all.textContent = String(TOTAL_CHAPTERS);
     countEls.pending.textContent = String(TOTAL_CHAPTERS - stats.completedCount);
     countEls.mastered.textContent = String(stats.masteredCount);
-    completeCount.textContent = `(${stats.completedCount})`;
+    completeCount.textContent = String(stats.completedCount);
 
     renderGroups();
   }

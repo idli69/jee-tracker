@@ -1,85 +1,64 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#09090b" />
     <meta
       name="description"
-      content="A fast accountability tracker for JEE Main 2027. 32 chapters, 96 checkpoints, daily PYQ goals, mock score trends, and live Supabase sync."
+      content="A minimal JEE Main 2027 accountability tracker. Log chapters, PYQs, revision, and mock scores."
     />
     <meta property="og:title" content="JEE Main 2027 Accountability Tracker" />
     <meta
       property="og:description"
-      content="32 chapters. 96 checkpoints. One shot. Track one-shots, PYQs, revision, and full-length mocks without friction."
+      content="32 chapters. 96 checkpoints. Track one-shots, PYQs, revision, and mock scores without friction."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <title>JEE Main 2027 · Accountability Tracker</title>
   </head>
-  <body class="min-h-screen bg-canvas font-sans text-zinc-200 antialiased">
-    <div class="app-backdrop" aria-hidden="true">
-      <div class="app-grid"></div>
-      <div class="app-glow app-glow--sky"></div>
-      <div class="app-glow app-glow--violet"></div>
-      <div class="app-glow app-glow--emerald"></div>
-    </div>
-
-    <header class="sticky top-0 z-30 border-b border-white/[0.07] bg-canvas/90 backdrop-blur-xl">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-2 sm:gap-y-2.5 sm:px-6 sm:py-3.5 lg:px-8">
-        <a href="#top" class="group flex min-w-0 items-center gap-3" aria-label="JEE Main 2027 Accountability Tracker home">
-          <span class="brand-mark" aria-hidden="true">J27</span>
-          <span class="min-w-0">
-            <span class="block truncate font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-500">
-              JEE Main 2027
-            </span>
-            <h1 class="block truncate text-[15px] font-semibold tracking-tight text-zinc-100 transition-colors group-hover:text-white">
-              Accountability Tracker
-            </h1>
-          </span>
+  <body>
+    <header class="site-header">
+      <div class="shell header-main">
+        <a href="#top" class="brand" aria-label="JEE Main 2027 Accountability Tracker home">
+          <span class="brand-title">JEE Main 2027</span>
+          <span class="brand-sub">Accountability tracker</span>
         </a>
-
-        <div id="header-stats" class="order-3 w-full min-w-0 sm:order-none sm:w-auto"></div>
+        <div id="header-stats" class="header-stats"></div>
       </div>
+
+      <nav class="shell section-nav" aria-label="Page sections">
+        <a href="#chapters">Chapters</a>
+        <a href="#mocks">Mocks</a>
+        <a href="#plan">Plan</a>
+      </nav>
     </header>
 
-    <div id="setup-notice" class="mx-auto mt-4 max-w-6xl px-4 sm:px-6 lg:px-8"></div>
+    <main id="top">
+      <div class="shell">
+        <div id="setup-notice"></div>
 
-    <main id="top" class="mx-auto max-w-6xl px-4 pb-16 pt-7 sm:px-6 sm:pt-10 lg:px-8">
-      <section id="dashboard-root" aria-label="Progress overview"></section>
-      <section id="mocks-root" class="mt-10" aria-label="Full-length mock tests"></section>
-      <section id="chapters-root" class="mt-10" aria-label="JEE Main syllabus chapters"></section>
+        <section id="chapters-root" class="section" aria-label="Chapters"></section>
+        <section id="mocks-root" class="section" aria-label="Mock tests"></section>
+        <section id="plan" class="section" aria-label="Plan and progress">
+          <div id="dashboard-root"></div>
+        </section>
+      </div>
     </main>
 
-    <footer class="border-t border-white/[0.06]">
-      <div
-        class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-[11px] text-zinc-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
-      >
-        <div class="flex flex-col gap-1">
-          <p class="font-mono uppercase tracking-[0.18em]">32 chapters · 96 checkpoints · one shot</p>
-          <p>Progress syncs live when Supabase is connected. Back up anytime as JSON.</p>
-        </div>
-
-        <div class="flex items-center gap-1.5">
-          <button id="export-json" type="button" class="btn-ghost footer-action">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-3.5 w-3.5" aria-hidden="true">
-              <path d="M12 4v11M8 11l4 4 4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            Export JSON
-          </button>
-          <button id="import-json" type="button" class="btn-ghost footer-action">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-3.5 w-3.5" aria-hidden="true">
-              <path d="M12 15V4M8 8l4-4 4 4M5 19h14" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            Import JSON
-          </button>
-          <input id="import-file" type="file" accept="application/json,.json" class="hidden" />
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>32 chapters · 96 checkpoints · one shot</p>
+        <div class="footer-actions">
+          <button id="export-json" type="button" class="button button-ghost">Export JSON</button>
+          <button id="import-json" type="button" class="button button-ghost">Import JSON</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
         </div>
       </div>
     </footer>

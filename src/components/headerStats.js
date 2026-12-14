@@ -6,11 +6,11 @@ const SYNC_STATES = {
     title: 'Supabase is not connected. Progress is saved in this browser only.',
   },
   connecting: {
-    label: 'Connecting…',
+    label: 'Connecting',
     title: 'Fetching the latest state from Supabase.',
   },
   syncing: {
-    label: 'Saving…',
+    label: 'Saving',
     title: 'Saving your latest changes to Supabase.',
   },
   synced: {
@@ -27,43 +27,39 @@ export function createHeaderStats({ root, onLogPyqs, onGoalHit }) {
   if (!root) throw new Error('Header stats root is missing.');
 
   root.innerHTML = `
-    <div class="flex w-full min-w-0 items-center gap-2 sm:w-auto sm:gap-3">
-      <span class="streak-badge is-zero" data-streak title="Consecutive active study days">
-        <span class="streak-flame" aria-hidden="true">🔥</span>
-        <span><span data-streak-count>0</span>d</span>
-        <span class="hidden sm:inline">streak</span>
-      </span>
-
-      <div class="daily-goal" data-daily-goal>
-        <div class="flex items-center justify-between gap-2">
-          <span class="daily-goal-label">
-            Today: <span data-today-pyqs>0</span> <span class="text-zinc-600">/ ${DAILY_PYQ_GOAL} PYQs</span>
-          </span>
-          <button
-            type="button"
-            data-log-pyqs
-            class="daily-goal-add"
-            title="Add 5 PYQs to today's count"
-            aria-label="Log 5 PYQs for today"
-          >+5</button>
-        </div>
-        <div
-          data-daily-goal-track
-          class="daily-goal-track"
-          role="progressbar"
-          aria-label="Daily PYQ goal"
-          aria-valuemin="0"
-          aria-valuemax="${DAILY_PYQ_GOAL}"
-          aria-valuenow="0"
-        >
-          <div data-daily-goal-fill class="daily-goal-fill" style="width: 0%"></div>
-        </div>
+    <div class="daily-goal" data-daily-goal role="group" aria-label="Daily PYQ goal">
+      <div class="daily-goal-row">
+        <span class="daily-goal-label">
+          Today <strong data-today-pyqs>0</strong> / ${DAILY_PYQ_GOAL} PYQs
+        </span>
+        <button
+          type="button"
+          data-log-pyqs
+          class="daily-goal-add"
+          title="Add 5 PYQs to today's count"
+          aria-label="Log 5 PYQs for today"
+        >+5</button>
       </div>
-
-      <div class="sync-badge" data-state="local" role="status" aria-live="polite">
-        <span class="sync-dot" aria-hidden="true"></span>
-        <span data-sync-label>Local mode</span>
+      <div
+        data-daily-goal-track
+        class="daily-goal-track"
+        role="progressbar"
+        aria-label="Daily PYQ goal"
+        aria-valuemin="0"
+        aria-valuemax="${DAILY_PYQ_GOAL}"
+        aria-valuenow="0"
+      >
+        <div data-daily-goal-fill class="daily-goal-fill" style="width: 0%"></div>
       </div>
+    </div>
+
+    <span class="streak-badge is-zero" data-streak title="Consecutive active study days">
+      <span data-streak-count>0</span>d streak
+    </span>
+
+    <div class="sync-badge" data-state="local" role="status" aria-live="polite">
+      <span class="sync-dot" aria-hidden="true"></span>
+      <span data-sync-label>Local mode</span>
     </div>
   `;
 

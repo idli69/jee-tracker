@@ -14,14 +14,14 @@ Built with **Vite + Vanilla JavaScript (ES Modules) + Tailwind CSS + Supabase JS
 - **Live updates** — Supabase Realtime broadcasts changes to every open viewer.
 - **Dual countdowns** — Attempt 1 (`20 Jan 2027`) and Attempt 2 (`02 Apr 2027`) show local days remaining plus the chapters-per-day pace still required.
 - **Chapter PYQ logger** — every chapter has a `+5` / `+10` counter and a direct numeric field (clamped at zero). Totals roll into subject bars and the global PYQ count.
-- **Daily PYQ goal + streak** — a compact `Today: X / 50 PYQs` bar resets at local midnight, and a `🔥 Xd streak` badge tracks consecutive active study days (any checkpoint toggle, PYQ log, or mock counts once per day).
-- **Pick Next chapter** — the `🎲 Pick Next` button scrolls to and highlights a random unstarted chapter (or a mastered-but-unrevised chapter when revising / Shift-clicked), killing decision fatigue.
-- **Mock score trend + estimate** — a lightweight inline SVG sparkline shows recent mock scores, plus an `Est. score` pill projected from mastered chapters (scaling toward 150+ at 32/32).
-- **Smart syllabus view** — search, `All` / `Pending` / `Mastered` filters, and a “Collapse completed” toggle.
-- **Mastered badge** — a chapter is highlighted once **One-Shot + PYQs** are both checked.
+- **Daily PYQ goal + streak** — a compact `Today: X / 50 PYQs` bar resets at local midnight, and an `Xd streak` badge tracks consecutive active study days (any checkpoint toggle, PYQ log, or mock counts once per day).
+- **Pick chapter** — the `Pick chapter` button scrolls to and highlights a random unstarted chapter (or a mastered-but-unrevised chapter when revising / Shift-clicked), killing decision fatigue.
+- **Mock score trend + estimate** — a lightweight inline SVG sparkline shows recent mock scores, plus an estimated score projected from mastered chapters (scaling toward 150+ at 32/32).
+- **Sectioned, minimal layout** — Chapters comes first, followed by Mocks and Plan. No decorative backgrounds, oversized cards, or animation. Search, `All` / `Pending` / `Mastered` filters, and a collapse-completed toggle stay out of the way.
+- **Mastered badge** — a chapter is marked once **One-Shot + PYQs** are both checked.
 - **One-click JSON backup** — `Export JSON` / `Import JSON` in the footer validates a backup before restoring it.
-- **Keyboard polish** — press `/` to focus chapter search; crisp bottom-right toasts confirm syncs, backups, and goal hits.
-- **Dark, glassy UI** — deep zinc canvas, Inter + JetBrains Mono (tabular numbers), restrained subject accents, animated rings and progress bars.
+- **Keyboard polish** — press `/` to focus chapter search; compact bottom-right toasts confirm syncs, backups, and goal hits.
+- **Minimal dark theme** — flat panels, hairline borders, and Inter + JetBrains Mono with tabular numbers. Responsive down to 320px.
 - **Local fallback** — without Supabase credentials, the app still works and saves to this browser.
 
 ## Project structure
@@ -30,7 +30,7 @@ Built with **Vite + Vanilla JavaScript (ES Modules) + Tailwind CSS + Supabase JS
 .
 ├── index.html                  # Semantic layout, Google Fonts, mount points
 ├── src/
-│   ├── style.css               # Tailwind directives + custom glass/scrollbar/animations
+│   ├── style.css               # Flat dark theme, section layout, responsive rules
 │   ├── main.js                 # Orchestrator, backup/import, shortcuts, event wiring
 │   ├── data/
 │   │   └── syllabus.js         # 32 chapters, exam attempts, state defaults/normalization
@@ -41,7 +41,7 @@ Built with **Vite + Vanilla JavaScript (ES Modules) + Tailwind CSS + Supabase JS
 │   │   ├── supabase.js         # Client, cache, optimistic sync, realtime
 │   │   └── toast.js            # Small auto-fading notification system
 │   └── components/
-│       ├── dashboard.js        # Dual countdowns, completion ring, subject bars
+│       ├── dashboard.js        # Plan section: countdowns, milestones, totals
 │       ├── headerStats.js      # Streak, daily goal, sync status
 │       ├── setupNotice.js      # Dismissible local-mode hint
 │       ├── mocks.js            # Mock logger, sparkline, score estimate
