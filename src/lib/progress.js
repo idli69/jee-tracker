@@ -40,8 +40,6 @@ export function computeProgress(state) {
   const subjects = SUBJECTS.map((subject) => {
     let done = 0;
     let mastered = 0;
-    let complete = 0;
-    let subjectPyqs = 0;
 
     for (const chapter of subject.chapters) {
       const flags = getFlags(state, chapter.id);
@@ -50,7 +48,6 @@ export function computeProgress(state) {
 
       done += chapterDone;
       totalDone += chapterDone;
-      subjectPyqs += chapterPyqs;
       totalPyqs += chapterPyqs;
 
       if (chapterPyqs > 0) pyqChapters += 1;
@@ -64,7 +61,6 @@ export function computeProgress(state) {
         masteredCount += 1;
       }
       if (isComplete(flags)) {
-        complete += 1;
         completedCount += 1;
       }
     }
@@ -72,16 +68,7 @@ export function computeProgress(state) {
     const total = subject.chapters.length * 3;
     return {
       id: subject.id,
-      name: subject.name,
-      short: subject.short,
-      accent: subject.accent,
-      gradient: subject.gradient,
-      chapterCount: subject.chapters.length,
-      done,
-      total,
       mastered,
-      complete,
-      pyqs: subjectPyqs,
       pct: pct(done, total),
     };
   });
@@ -95,7 +82,6 @@ export function computeProgress(state) {
   return {
     subjects,
     totalDone,
-    totalTasks,
     overallPct: pct(totalDone, totalTasks),
     checkpoints: {
       oneshot: { done: milestones.oneshot, total: TOTAL_CHAPTERS, pct: pct(milestones.oneshot, TOTAL_CHAPTERS) },
@@ -104,7 +90,6 @@ export function computeProgress(state) {
     },
     masteredCount,
     completedCount,
-    chapterCount: TOTAL_CHAPTERS,
     pendingChapters: TOTAL_CHAPTERS - completedCount,
     totalPyqs,
     pyqChapters,
@@ -113,7 +98,6 @@ export function computeProgress(state) {
       count: mockScores.length,
       average: mockAverage,
       best: mockScores.length ? Math.max(...mockScores) : null,
-      latest: mockScores.length ? mockScores[mockScores.length - 1] : null,
     },
   };
 }

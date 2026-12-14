@@ -12,7 +12,6 @@ export const EXAM_ATTEMPTS = [
     name: 'Attempt 1',
     session: 'Session 1',
     label: '20 Jan 2027',
-    date: '2027-01-20T09:00:00+05:30',
     calendar: [2027, 0, 20],
   },
   {
@@ -20,7 +19,6 @@ export const EXAM_ATTEMPTS = [
     name: 'Attempt 2',
     session: 'Session 2',
     label: '02 Apr 2027',
-    date: '2027-04-02T09:00:00+05:30',
     calendar: [2027, 3, 2],
   },
 ];
@@ -33,10 +31,6 @@ export const SUBJECTS = [
     id: 'physics',
     name: 'Physics',
     short: 'PHY',
-    accent: '#38bdf8',
-    accentSoft: 'rgba(56, 189, 248, 0.12)',
-    gradient: 'from-sky-500 to-cyan-400',
-    icon: 'atom',
     chapters: [
       { id: 'phy-units-dimensions', name: 'Units & Dimensions' },
       { id: 'phy-kinematics', name: 'Kinematics' },
@@ -56,10 +50,6 @@ export const SUBJECTS = [
     id: 'chemistry',
     name: 'Chemistry',
     short: 'CHEM',
-    accent: '#a78bfa',
-    accentSoft: 'rgba(167, 139, 250, 0.12)',
-    gradient: 'from-violet-500 to-amber-400',
-    icon: 'flask',
     chapters: [
       { id: 'chem-chemical-bonding', name: 'Chemical Bonding' },
       { id: 'chem-goc', name: 'General Organic Chemistry (GOC)' },
@@ -77,10 +67,6 @@ export const SUBJECTS = [
     id: 'mathematics',
     name: 'Mathematics',
     short: 'MATH',
-    accent: '#34d399',
-    accentSoft: 'rgba(52, 211, 153, 0.12)',
-    gradient: 'from-emerald-500 to-teal-400',
-    icon: 'sigma',
     chapters: [
       { id: 'math-sets-relations', name: 'Sets & Relations' },
       { id: 'math-matrices', name: 'Matrices' },
@@ -96,15 +82,7 @@ export const SUBJECTS = [
   },
 ];
 
-export const CHAPTERS = SUBJECTS.flatMap((subject) =>
-  subject.chapters.map((chapter) => ({
-    ...chapter,
-    subjectId: subject.id,
-    subjectName: subject.name,
-    subjectShort: subject.short,
-    accent: subject.accent,
-  })),
-);
+export const CHAPTERS = SUBJECTS.flatMap((subject) => subject.chapters);
 
 export const TOTAL_CHAPTERS = CHAPTERS.length;
 export const TOTAL_CHECKPOINTS = TOTAL_CHAPTERS * 3;

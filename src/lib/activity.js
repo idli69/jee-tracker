@@ -9,7 +9,7 @@ export const DAILY_PYQ_GOAL = 50;
 const DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_TRACKED_DAYS = 400;
 
-export function dateKey(date = new Date()) {
+function dateKey(date = new Date()) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
@@ -20,7 +20,7 @@ export function getTodayKey() {
   return dateKey();
 }
 
-export function shiftDateKey(key, delta) {
+function shiftDateKey(key, delta) {
   const [year, month, day] = key.split('-').map(Number);
   return dateKey(new Date(year, month - 1, day + delta));
 }

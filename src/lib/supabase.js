@@ -47,7 +47,7 @@ const client = hasRemote
 /* Persistence helpers                                                 */
 /* ------------------------------------------------------------------ */
 
-export function readCache() {
+function readCache() {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
@@ -88,7 +88,7 @@ function markPending(pending) {
 /* Store                                                               */
 /* ------------------------------------------------------------------ */
 
-export function createTracker() {
+function createTracker() {
   const cached = readCache();
   let state = cached ?? createDefaultState();
   let status = hasRemote ? 'connecting' : 'local';
@@ -402,7 +402,6 @@ export function createTracker() {
     },
     update,
     hydrate,
-    flush,
   };
 }
 

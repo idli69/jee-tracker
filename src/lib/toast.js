@@ -52,7 +52,7 @@ export function toast(message, options = {}) {
   close.className = 'toast-close';
   close.setAttribute('aria-label', 'Dismiss notification');
   close.innerHTML = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
     </svg>`;
   close.addEventListener('click', dismiss);

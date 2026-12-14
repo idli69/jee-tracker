@@ -2,7 +2,7 @@
 
 A fast, no-friction accountability tracker for JEE Main 2027. Track 32 chapters across Physics, Chemistry, and Mathematics with three checkpoints each — **One-Shot**, **PYQs**, and **Revised** — plus full-length mock scores. Everything starts at **0% unchecked**, so the only thing that moves the needle is you.
 
-Built with **Vite + Vanilla JavaScript (ES Modules) + Tailwind CSS + Supabase JS v2**.
+Built with **Vite + Vanilla JavaScript (ES Modules) + hand-written CSS + Supabase JS v2** — no UI framework, no CSS framework, no runtime dependencies beyond Supabase.
 
 ![status](https://img.shields.io/badge/chapters-32-38bdf8) ![status](https://img.shields.io/badge/checkpoints-96-a78bfa) ![status](https://img.shields.io/badge/mocks-300%20marks-34d399)
 
